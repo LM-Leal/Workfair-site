@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-workfair.png';
+import { modoDemo } from '../config/site.config';
+import Icone from './Icone.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const ancoras = [
+  ['#servicos', 'Serviços'],
+  ['#como-funciona', 'Como funciona'],
+  ['#nr1', 'NR-1'],
+  ['#equipe', 'Equipe'],
+  ['#faq', 'Dúvidas'],
+];
+---
+
+{
+  /* FAIXA DE DEMONSTRAÇÃO: some com modoDemo = false. No site oficial, pode apagar este bloco. */
+  modoDemo && (
+    <aside aria-label="Aviso de demonstração" class="bg-grafite px-4 py-1.5 text-center text-sm text-white">
+      Página de demonstração — desenvolvida por LM Nexus · dados ilustrativos
+    </aside>
+  )
+}
+
+<header class="sticky top-0 z-30 border-b border-black/10 bg-white">
+  <div class="recipiente flex h-16 items-center justify-between gap-3">
+    <a href="#inicio" class="flex min-h-11 items-center">
+      <Image
+        src={logo}
+        alt="Workfair Consultoria, voltar ao início"
+        width={126}
+        height={49}
+        densities={[1.4]}
+        loading="eager"
+      />
+    </a>
+
+    <nav aria-label="Seções da página" class="hidden lg:block">
+      <ul class="flex gap-1">
+        {
+          ancoras.map(([href, texto]) => (
+            <li>
+              <a
+                href={href}
+                class="flex min-h-11 items-center rounded-md px-3 font-semibold hover:bg-marca-clara"
+              >
+                {texto}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <WhatsAppButton class="!min-h-11 !px-3 !text-sm sm:!px-4">
+        <span class="hidden sm:inline">Falar no WhatsApp</span>
+        <span class="sm:hidden">WhatsApp</span>
+      </WhatsAppButton>
+
+      <details id="menu-celular" class="lg:hidden">
+        <summary
+          class="flex size-11 cursor-pointer list-none items-center justify-center rounded-md border border-black/15 [&::-webkit-details-marker]:hidden"
+        >
+          <Icone nome="menu" />
+          <span class="sr-only">Menu</span>
+        </summary>
+        <nav
+          aria-label="Seções da página"
+          class="absolute inset-x-0 top-full border-b border-black/10 bg-white shadow-lg"
+        >
+          <ul class="recipiente py-2">
+            {
+              ancoras.map(([href, texto]) => (
+                <li>
+                  <a href={href} class="flex min-h-12 items-center font-semibold">
+                    {texto}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>

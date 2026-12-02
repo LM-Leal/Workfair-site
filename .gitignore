@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.astro/
+*.zip
+
+# Credenciais de deploy: NUNCA vão para o Git
+.env
+.env.*
+!.env.deploy.example

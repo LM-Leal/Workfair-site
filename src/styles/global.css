@@ -1,0 +1,145 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-marca: #0b7447;
+  --color-marca-escura: #085a37;
+  --color-marca-clara: #e3f1ea;
+  --color-noite: #082a1d;
+  --color-grafite: #373435;
+  --color-fundo: #f5f7f4;
+  /* Âmbar é exclusivo dos botões de chamada para ação. */
+  --color-cta: #ffb020;
+  --color-cta-hover: #ffc04d;
+  --color-cta-texto: #14100a;
+
+  --font-titulo: 'Archivo WF', 'Archivo Reserva', sans-serif;
+  --font-texto: 'Source Sans WF', 'Source Sans Reserva', sans-serif;
+}
+
+/* Fontes auto-hospedadas, só o subconjunto latino (cobre o português). */
+@font-face {
+  font-family: 'Archivo WF';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Sans WF';
+  font-style: normal;
+  font-weight: 200 900;
+  font-display: swap;
+  src: url('@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2')
+    format('woff2');
+}
+
+/* Reservas com largura parecida, para o texto "pular" menos na troca de fonte. */
+@font-face {
+  font-family: 'Archivo Reserva';
+  src: local('Arial');
+  size-adjust: 104%;
+}
+@font-face {
+  font-family: 'Source Sans Reserva';
+  src: local('Arial');
+  size-adjust: 93%;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: #fff;
+    color: var(--color-grafite);
+    font-family: var(--font-texto);
+    font-size: 1.125rem;
+    line-height: 1.55;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-titulo);
+    line-height: 1.15;
+    text-wrap: balance;
+  }
+  section[id] {
+    scroll-margin-top: 4.5rem;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-marca);
+    outline-offset: 3px;
+  }
+  .escuro :focus-visible {
+    outline-color: #fff;
+  }
+}
+
+@layer components {
+  .recipiente {
+    width: 100%;
+    max-width: 72rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+  .secao {
+    padding-block: 4rem;
+  }
+  .titulo-secao {
+    font-size: clamp(1.65rem, 1.2rem + 1.9vw, 2.35rem);
+    font-weight: 750;
+    color: var(--color-noite);
+  }
+  .botao {
+    display: inline-flex;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 0.6rem;
+    border-radius: 0.65rem;
+    padding: 0.65rem 1.25rem;
+    font-family: var(--font-titulo);
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    cursor: pointer;
+    transition: background-color 0.15s ease;
+  }
+  .botao-cta {
+    background: var(--color-cta);
+    color: var(--color-cta-texto);
+  }
+  .botao-cta:hover {
+    background: var(--color-cta-hover);
+  }
+  .botao-contorno {
+    border: 2px solid rgb(255 255 255 / 0.65);
+    color: #fff;
+  }
+  .botao-contorno:hover {
+    background: rgb(255 255 255 / 0.12);
+  }
+}
+
+/* Aparição suave ao rolar. Só vale para o que o script marcar. */
+@media (prefers-reduced-motion: no-preference) {
+  .revelar {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  .revelar-pronto {
+    transition:
+      opacity 0.5s ease,
+      transform 0.5s ease;
+  }
+  .revelar-pronto.revelado {
+    opacity: 1;
+    transform: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

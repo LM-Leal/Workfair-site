@@ -1,0 +1,61 @@
+---
+// Compara modelos de atendimento. Não citar nome de concorrente.
+import Icone from './Icone.astro';
+
+const pontos = [
+  {
+    ponto: 'Visita presencial',
+    online: 'Em geral não está incluída',
+    workfair: 'Visita técnica quando o serviço pede',
+  },
+  {
+    ponto: 'Equipe identificada',
+    online: 'Nem sempre você sabe quem faz o trabalho',
+    workfair: 'Você sabe quem atende, com nome e registro',
+  },
+  {
+    ponto: 'Acompanhamento contínuo',
+    online: 'Pode terminar na entrega do arquivo',
+    workfair: 'Acompanhamento do plano de ação e das pendências',
+  },
+  {
+    ponto: 'Mercado local',
+    online: 'Atendimento padronizado para qualquer região',
+    workfair: 'Foco nas empresas da Grande Vitória',
+  },
+];
+---
+
+<section id="comparativo" class="secao">
+  <div class="recipiente">
+    <h2 class="titulo-secao">Consultoria só online ou Workfair?</h2>
+    <p class="mt-3 max-w-2xl">
+      O digital agiliza documentos e envios. A diferença é ter também quem conheça o seu local de
+      trabalho.
+    </p>
+
+    <ul class="mt-8 space-y-4">
+      {
+        pontos.map((item) => (
+          <li data-revelar class="grid overflow-hidden rounded-2xl border border-black/10 md:grid-cols-[1fr_1.3fr_1.3fr]">
+            <h3 class="bg-fundo px-5 py-4 text-lg font-bold text-noite">{item.ponto}</h3>
+            <p class="flex gap-3 px-5 py-4">
+              <Icone nome="parcial" class="mt-0.5 text-grafite" />
+              <span>
+                <strong class="block text-base">Consultoria só online</strong>
+                {item.online}
+              </span>
+            </p>
+            <p class="flex gap-3 bg-marca-clara px-5 py-4">
+              <Icone nome="certo" class="mt-0.5 text-marca" />
+              <span>
+                <strong class="block text-base text-marca-escura">Workfair</strong>
+                {item.workfair}
+              </span>
+            </p>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

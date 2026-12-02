@@ -1,0 +1,43 @@
+---
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const passos = [
+  {
+    titulo: 'Você chama no WhatsApp',
+    texto: 'Conte o ramo da empresa, quantas pessoas trabalham nela e o que você precisa resolver.',
+  },
+  {
+    titulo: 'Diagnóstico e orçamento',
+    texto: 'Analisamos a situação e, quando necessário, fazemos uma visita técnica. Depois você recebe o orçamento.',
+  },
+  {
+    titulo: 'Entrega e acompanhamento',
+    texto: 'Entregamos a documentação, cuidamos do eSocial SST contratado e acompanhamos as próximas ações.',
+  },
+];
+---
+
+<section id="como-funciona" class="secao">
+  <div class="recipiente">
+    <h2 class="titulo-secao">Como funciona</h2>
+    <ol class="mt-9 grid gap-5 md:grid-cols-3">
+      {
+        passos.map((passo, i) => (
+          <li data-revelar class="rounded-2xl border-t-4 border-marca bg-fundo p-5">
+            <span
+              aria-hidden="true"
+              class="flex size-11 items-center justify-center rounded-full bg-marca font-titulo text-xl font-extrabold text-white"
+            >
+              {i + 1}
+            </span>
+            <h3 class="mt-4 text-xl font-bold text-noite">{passo.titulo}</h3>
+            <p class="mt-2">{passo.texto}</p>
+          </li>
+        ))
+      }
+    </ol>
+    <div class="mt-8">
+      <WhatsAppButton class="w-full sm:w-auto">Começar pelo WhatsApp</WhatsAppButton>
+    </div>
+  </div>
+</section>

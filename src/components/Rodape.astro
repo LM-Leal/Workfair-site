@@ -1,0 +1,45 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo-workfair.png';
+import { empresa } from '../config/site.config';
+import { caminho } from '../scripts/caminho';
+
+const { rua, cidade, uf, cep } = empresa.endereco;
+const ano = new Date().getFullYear();
+---
+
+<footer class="escuro bg-noite pt-12 pb-28 text-base text-emerald-50">
+  <div class="recipiente grid gap-8 md:grid-cols-3">
+    <div>
+      <span class="inline-block rounded-lg bg-white px-3 py-2">
+        <Image src={logo} alt="Logo da Workfair Consultoria" width={126} height={49} densities={[1.4]} />
+      </span>
+      <p class="mt-4">Consultoria em Saúde e Segurança do Trabalho na Grande Vitória/ES.</p>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-bold text-white">Contato</h2>
+      <ul class="mt-3 space-y-1.5">
+        {empresa.telefones.map((t) => <li>{t.nome}: {t.numero}</li>)}
+        <li class="break-words">{empresa.email}</li>
+        <li>Instagram: {empresa.instagram}</li>
+      </ul>
+    </div>
+
+    <div>
+      <h2 class="text-lg font-bold text-white">Empresa</h2>
+      <address class="mt-3 space-y-1.5 not-italic">
+        <p>{empresa.razaoSocial}</p>
+        <p>CNPJ: {empresa.cnpj}</p>
+        <p>{rua}, {cidade}/{uf}, CEP {cep}</p>
+      </address>
+    </div>
+  </div>
+
+  <div class="recipiente mt-8 flex flex-wrap items-center justify-between gap-x-6 border-t border-white/15 pt-4">
+    <p>© {ano} {empresa.nome}</p>
+    <a href={caminho('politica-de-privacidade/')} class="flex min-h-11 items-center underline">
+      Política de privacidade
+    </a>
+  </div>
+</footer>

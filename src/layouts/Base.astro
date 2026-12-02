@@ -1,0 +1,88 @@
+---
+import '../styles/global.css';
+import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
+import fonteTexto from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
+import { canonicalOficial, dominio, modoDemo, seo } from '../config/site.config';
+import { caminho } from '../scripts/caminho';
+
+interface Props {
+  titulo?: string;
+  descricao?: string;
+  /** Caminho da página dentro do site, ex.: 'politica-de-privacidade/'. */
+  pagina?: string;
+  dadosEstruturados?: object[];
+}
+
+const {
+  titulo = seo.titulo,
+  descricao = seo.descricao,
+  pagina = '',
+  dadosEstruturados = [],
+} = Astro.props;
+
+const urlPagina = new URL(caminho(pagina), dominio).href;
+const urlImagem = new URL(caminho(seo.imagemOg), dominio).href;
+const canonical = new URL(pagina, canonicalOficial).href;
+---
+
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title>
+    <meta name="description" content={descricao} />
+
+    {
+      /*
+        ################################################################
+        ##  REMOVER ao publicar em workfair.com.br                    ##
+        ##  Basta definir modoDemo = false em site.config.ts:         ##
+        ##  o noindex sai e o canonical oficial entra no lugar.       ##
+        ################################################################
+      */
+    }
+    {modoDemo ? <meta name="robots" content="noindex, nofollow" /> : <link rel="canonical" href={canonical} />}
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content="Workfair Consultoria" />
+    <meta property="og:title" content={titulo} />
+    <meta property="og:description" content={descricao} />
+    {/* Na demo, og:url aponta para a própria demo: senão o preview puxa o site antigo. */}
+    <meta property="og:url" content={urlPagina} />
+    <meta property="og:image" content={urlImagem} />
+    <meta property="og:image:secure_url" content={urlImagem} />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={seo.imagemOgAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titulo} />
+    <meta name="twitter:description" content={descricao} />
+    <meta name="twitter:image" content={urlImagem} />
+    <meta name="twitter:image:alt" content={seo.imagemOgAlt} />
+
+    <meta name="theme-color" content="#082a1d" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" type="image/svg+xml" href={caminho('favicon.svg')} />
+    <link rel="preload" href={fonteTitulo} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fonteTexto} as="font" type="font/woff2" crossorigin />
+
+    {
+      dadosEstruturados.map((dados) => (
+        <script
+          is:inline
+          type="application/ld+json"
+          set:html={JSON.stringify(dados).replace(/</g, '\\u003c')}
+        />
+      ))
+    }
+  </head>
+  <body>
+    <slot />
+    <script>
+      import '../scripts/site';
+    </script>
+  </body>
+</html>

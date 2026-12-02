@@ -1,0 +1,39 @@
+# =============================================================
+# .htaccess da página Workfair. Vale SOMENTE para esta pasta.
+# =============================================================
+Options -Indexes
+
+# O .htaccess do site principal define uma política de segurança (CSP) que
+# bloquearia as fontes desta página. Esta regra a substitui só aqui.
+# Precisa ser "always set", igual ao do site principal; com outra forma,
+# o servidor enviaria as duas políticas juntas.
+#
+# Para ligar GA4 / Google Ads, veja os domínios a liberar no README.md.
+<IfModule mod_headers.c>
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; frame-ancestors 'none'; form-action 'self'; base-uri 'self'; upgrade-insecure-requests"
+
+    # Arquivos em _astro/ mudam de nome a cada alteração: cache de 1 ano.
+    <If "%{REQUEST_URI} =~ m#/_astro/#">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </If>
+</IfModule>
+
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/html "access plus 0 seconds"
+    ExpiresByType font/woff2 "access plus 1 year"
+    ExpiresByType image/webp "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 week"
+    ExpiresByType image/jpeg "access plus 1 week"
+    ExpiresByType text/javascript "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+</IfModule>
+
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/plain
+    AddOutputFilterByType DEFLATE text/javascript application/javascript application/json
+    AddOutputFilterByType DEFLATE image/svg+xml
+</IfModule>
+
+AddType font/woff2 .woff2
+AddType image/webp .webp

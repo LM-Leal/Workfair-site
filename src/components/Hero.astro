@@ -1,0 +1,75 @@
+---
+import Icone, { type IconeNome } from './Icone.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const entregas: [IconeNome, string, string][] = [
+  ['local', 'Visita técnica', 'Levantamento dos riscos no seu local de trabalho'],
+  ['laudo', 'Documentação', 'PGR, PCMSO e LTCAT conforme a sua operação'],
+  ['envio', 'eSocial SST', 'Eventos de saúde e segurança organizados e enviados'],
+];
+
+const confianca: [IconeNome, string][] = [
+  ['local', 'Atendimento na Grande Vitória'],
+  ['pessoas', 'Equipe técnica própria'],
+  ['envio', 'eSocial SST'],
+  ['mensagem', 'Resposta pelo WhatsApp'],
+];
+---
+
+<section id="inicio" class="escuro bg-noite text-white">
+  <div class="recipiente grid gap-10 py-10 sm:py-16 lg:grid-cols-[1.35fr_1fr] lg:items-center lg:py-20">
+    <div>
+      <p class="mb-3 font-titulo text-sm font-bold tracking-wide text-emerald-300 uppercase">
+        Consultoria em Saúde e Segurança do Trabalho
+      </p>
+      <h1 class="text-[clamp(2rem,1.2rem+3.6vw,3.35rem)] font-extrabold">
+        PGR, PCMSO, LTCAT e NR-1 para empresas da Grande Vitória
+      </h1>
+      <p class="mt-4 max-w-xl text-lg text-emerald-50 sm:text-xl">
+        Visita técnica na sua empresa, documentação de SST em dia e eSocial sem dor de cabeça.
+      </p>
+      <div class="mt-7 flex flex-col gap-3 sm:flex-row">
+        <WhatsAppButton class="!min-h-14 !px-6 !text-lg">Pedir orçamento no WhatsApp</WhatsAppButton>
+        <a href="#servicos" class="botao botao-contorno !min-h-14">
+          Ver serviços
+          <Icone nome="seta" tamanho={20} />
+        </a>
+      </div>
+      <p class="mt-4 text-base text-emerald-100">
+        Construção civil, indústria, comércio e serviços de pequeno e médio porte no ES.
+      </p>
+    </div>
+
+    <div class="rounded-2xl border border-white/15 bg-white/[0.07] p-5 sm:p-7">
+      <p class="font-titulo text-lg font-bold">Do local de trabalho ao eSocial</p>
+      <ul class="mt-4 space-y-4">
+        {
+          entregas.map(([icone, titulo, texto]) => (
+            <li class="flex gap-4">
+              <span class="flex size-12 shrink-0 items-center justify-center rounded-xl bg-white text-marca">
+                <Icone nome={icone} tamanho={26} />
+              </span>
+              <p>
+                <strong class="block font-titulo text-base">{titulo}</strong>
+                <span class="text-base text-emerald-100">{texto}</span>
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section aria-label="Como a Workfair atende" class="border-b border-black/10 bg-marca-clara">
+  <ul class="recipiente grid grid-cols-2 gap-x-4 gap-y-4 py-5 lg:grid-cols-4">
+    {
+      confianca.map(([icone, texto]) => (
+        <li class="flex items-center gap-2.5 font-titulo text-sm leading-snug font-bold text-noite sm:text-base">
+          <Icone nome={icone} class="text-marca" tamanho={26} />
+          <span>{texto}</span>
+        </li>
+      ))
+    }
+  </ul>
+</section>

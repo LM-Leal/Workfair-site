@@ -1,0 +1,23 @@
+---
+import { faq } from '../data/faq';
+import Icone from './Icone.astro';
+---
+
+<section id="faq" class="secao bg-fundo">
+  <div class="recipiente !max-w-3xl">
+    <h2 class="titulo-secao">Perguntas frequentes</h2>
+    <div class="mt-8 space-y-3">
+      {
+        faq.map((item) => (
+          <details class="group rounded-xl border border-black/10 bg-white">
+            <summary class="flex min-h-14 cursor-pointer list-none items-center justify-between gap-3 px-5 py-3 [&::-webkit-details-marker]:hidden">
+              <h3 class="text-lg font-bold text-noite">{item.pergunta}</h3>
+              <Icone nome="mais" class="text-marca transition-transform group-open:rotate-45" />
+            </summary>
+            <p class="px-5 pb-5">{item.resposta}</p>
+          </details>
+        ))
+      }
+    </div>
+  </div>
+</section>

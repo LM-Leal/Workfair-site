@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import BotaoFlutuante from '../components/BotaoFlutuante.astro';
+import Cabecalho from '../components/Cabecalho.astro';
+import ComoFunciona from '../components/ComoFunciona.astro';
+import Comparativo from '../components/Comparativo.astro';
+import CtaFinal from '../components/CtaFinal.astro';
+import Depoimentos from '../components/Depoimentos.astro';
+import DestaqueNR1 from '../components/DestaqueNR1.astro';
+import Equipe from '../components/Equipe.astro';
+import Faq from '../components/Faq.astro';
+import Hero from '../components/Hero.astro';
+import Rodape from '../components/Rodape.astro';
+import Servicos from '../components/Servicos.astro';
+import { canonicalOficial, cidades, empresa, seo } from '../config/site.config';
+import { faq } from '../data/faq';
+import { servicos } from '../data/servicos';
+
+const { rua, cidade, uf, cep } = empresa.endereco;
+
+// Telefone fica de fora até existir um número real.
+const negocio = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': `${canonicalOficial}#empresa`,
+  name: empresa.nome,
+  legalName: empresa.razaoSocial,
+  taxID: empresa.cnpj,
+  description: seo.descricao,
+  url: canonicalOficial,
+  email: empresa.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: rua,
+    addressLocality: cidade,
+    addressRegion: uf,
+    postalCode: cep,
+    addressCountry: 'BR',
+  },
+  areaServed: cidades.map((nome) => ({ '@type': 'City', name: nome })),
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Serviços de Saúde e Segurança do Trabalho',
+    itemListElement: servicos.map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.titulo },
+    })),
+  },
+};
+
+const perguntas = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((item) => ({
+    '@type': 'Question',
+    name: item.pergunta,
+    acceptedAnswer: { '@type': 'Answer', text: item.resposta },
+  })),
+};
+---
+
+<Base dadosEstruturados={[negocio, perguntas]}>
+  <a
+    href="#conteudo"
+    class="sr-only z-50 rounded-md bg-white px-4 py-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2"
+  >
+    Pular para o conteúdo
+  </a>
+  <Cabecalho />
+  <main id="conteudo">
+    <Hero />
+    <Servicos />
+    <ComoFunciona />
+    <DestaqueNR1 />
+    <Comparativo />
+    <Equipe />
+    <Depoimentos />
+    <Faq />
+    <CtaFinal />
+  </main>
+  <Rodape />
+  <BotaoFlutuante />
+</Base>

@@ -1,0 +1,41 @@
+---
+// ATENÇÃO: textos de exemplo. Só publicar no site oficial com depoimentos
+// reais e autorizados. Sem depoimentos reais, remova esta seção.
+const depoimentos = [
+  {
+    texto: 'Texto de exemplo: como a visita técnica ajudou a organizar os documentos da obra.',
+    autor: 'Nome do cliente · Construção civil · Serra/ES',
+  },
+  {
+    texto: 'Texto de exemplo: como ficou a rotina de exames e envios ao eSocial depois do atendimento.',
+    autor: 'Nome do cliente · Indústria · Cariacica/ES',
+  },
+  {
+    texto: 'Texto de exemplo: como foi tirar dúvidas e receber retorno pelo WhatsApp.',
+    autor: 'Nome do cliente · Comércio · Vila Velha/ES',
+  },
+];
+---
+
+<section id="depoimentos" class="secao">
+  <div class="recipiente">
+    <h2 class="titulo-secao">O que os clientes dizem</h2>
+    <ul class="mt-9 grid gap-5 md:grid-cols-3">
+      {
+        depoimentos.map((item) => (
+          <li data-revelar class="flex flex-col rounded-2xl border-2 border-dashed border-black/25 p-5">
+            <p class="self-start rounded-md bg-[#fff6c2] px-2.5 py-1 text-sm font-bold text-grafite">
+              Exemplo — substituir por depoimento real
+            </p>
+            <figure class="mt-4 flex grow flex-col">
+              <blockquote class="grow">
+                <p>“{item.texto}”</p>
+              </blockquote>
+              <figcaption class="mt-4 text-base font-semibold">{item.autor}</figcaption>
+            </figure>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>

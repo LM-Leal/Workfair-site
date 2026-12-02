@@ -1,0 +1,44 @@
+---
+import { mensagens, whatsappNumber, type ServicoSlug } from '../config/site.config';
+import Icone from './Icone.astro';
+
+interface Props {
+  servico?: ServicoSlug;
+  class?: string;
+  rotuloAcessivel?: string;
+  icone?: number;
+}
+
+const { servico = 'geral', class: classe, rotuloAcessivel, icone = 22 } = Astro.props;
+
+// Sem número configurado, o botão é inerte: não há link nem ação.
+const href = whatsappNumber
+  ? `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(mensagens[servico])}`
+  : null;
+---
+
+{
+  href ? (
+    <a
+      class:list={['botao botao-cta', classe]}
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      data-servico={servico}
+      aria-label={rotuloAcessivel}
+    >
+      <Icone nome="whatsapp" tamanho={icone} />
+      <slot />
+    </a>
+  ) : (
+    <button
+      type="button"
+      class:list={['botao botao-cta', classe]}
+      data-servico={servico}
+      aria-label={rotuloAcessivel}
+    >
+      <Icone nome="whatsapp" tamanho={icone} />
+      <slot />
+    </button>
+  )
+}

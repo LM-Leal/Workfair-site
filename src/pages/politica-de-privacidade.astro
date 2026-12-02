@@ -1,0 +1,31 @@
+---
+// [EXEMPLO] Página modelo. Redigir a política real antes de publicar,
+// principalmente se GA4 / Google Ads forem ligados.
+import Base from '../layouts/Base.astro';
+import { empresa } from '../config/site.config';
+import { caminho } from '../scripts/caminho';
+---
+
+<Base
+  titulo="Política de privacidade | Workfair"
+  descricao="Política de privacidade da Workfair Consultoria."
+  pagina="politica-de-privacidade/"
+>
+  <main class="recipiente secao !max-w-3xl">
+    <h1 class="titulo-secao">Política de privacidade</h1>
+    <p class="mt-6 rounded-md bg-[#fff6c2] px-4 py-3 font-semibold">
+      Texto modelo. A política definitiva será escrita antes da publicação do site oficial.
+    </p>
+    <p class="mt-5">
+      A política definitiva vai explicar quais dados são coletados, para que são usados, com quem são
+      compartilhados, por quanto tempo são guardados e como o titular exerce os direitos previstos na
+      Lei Geral de Proteção de Dados (LGPD).
+    </p>
+    <p class="mt-4">Contato para assuntos de privacidade: {empresa.email}</p>
+    <p class="mt-8">
+      <a href={caminho()} class="inline-flex min-h-11 items-center font-bold text-marca underline">
+        Voltar à página inicial
+      </a>
+    </p>
+  </main>
+</Base>

@@ -1,0 +1,16 @@
+---
+import { cidades } from '../config/site.config';
+import WhatsAppButton from './WhatsAppButton.astro';
+---
+
+<section id="contato" class="escuro secao bg-marca text-center text-white">
+  <div class="recipiente !max-w-3xl">
+    <h2 class="titulo-secao !text-white">Vamos colocar a SST da sua empresa em dia?</h2>
+    <p class="mt-4 text-lg">
+      Conte o que você precisa. Atendemos empresas em {cidades.slice(0, -1).join(', ')} e {cidades.at(-1)}.
+    </p>
+    <WhatsAppButton class="mt-7 !min-h-14 w-full !text-lg sm:w-auto sm:!px-8">
+      Pedir orçamento no WhatsApp
+    </WhatsAppButton>
+  </div>
+</section>

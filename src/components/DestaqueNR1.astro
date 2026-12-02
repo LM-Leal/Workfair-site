@@ -1,0 +1,71 @@
+---
+// Texto sem números de portaria nem datas de vigência (a confirmar).
+import Icone from './Icone.astro';
+import WhatsAppButton from './WhatsAppButton.astro';
+
+const fatores = [
+  'Sobrecarga e ritmo de trabalho excessivo',
+  'Metas e cobranças mal dimensionadas',
+  'Falta de apoio de chefias e colegas',
+  'Assédio e outras formas de violência no trabalho',
+  'Pouca clareza sobre funções e responsabilidades',
+];
+
+const etapas = [
+  ['Levantamento', 'Entendemos as funções, a rotina e a organização do trabalho.'],
+  ['Avaliação', 'Identificamos os fatores de risco e definimos o que é prioridade.'],
+  ['Plano de ação', 'Incluímos os riscos no PGR, com medidas, responsáveis e acompanhamento.'],
+];
+---
+
+<section id="nr1" class="escuro secao bg-noite text-white">
+  <div class="recipiente grid gap-10 lg:grid-cols-2">
+    <div>
+      <p class="font-titulo text-sm font-bold tracking-wide text-emerald-300 uppercase">
+        NR-1 em destaque
+      </p>
+      <h2 class="titulo-secao mt-2 !text-white">
+        NR-1: os riscos psicossociais entram no gerenciamento de riscos
+      </h2>
+      <p class="mt-4 text-emerald-50">
+        A empresa precisa olhar também para a forma como o trabalho é organizado. Veja exemplos do que
+        é avaliado:
+      </p>
+      <ul class="mt-5 space-y-3">
+        {
+          fatores.map((fator) => (
+            <li class="flex gap-3">
+              <Icone nome="certo" class="mt-0.5 text-emerald-300" />
+              <span>{fator}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+
+    <div data-revelar class="rounded-2xl bg-white p-5 text-grafite sm:p-7">
+      <h3 class="text-xl font-bold text-noite">Como a Workfair faz a avaliação</h3>
+      <ol class="mt-5 space-y-5">
+        {
+          etapas.map(([titulo, texto], i) => (
+            <li class="flex gap-4">
+              <span
+                aria-hidden="true"
+                class="flex size-9 shrink-0 items-center justify-center rounded-full bg-marca-clara font-titulo font-extrabold text-marca"
+              >
+                {i + 1}
+              </span>
+              <p>
+                <strong class="block font-titulo text-base">{titulo}</strong>
+                {texto}
+              </p>
+            </li>
+          ))
+        }
+      </ol>
+      <WhatsAppButton servico="riscos-psicossociais" class="mt-6 w-full">
+        Quero avaliar minha empresa
+      </WhatsAppButton>
+    </div>
+  </div>
+</section>
