@@ -27,9 +27,9 @@ if (!modoDemo && !dadosConfirmados) {
 // =====================================================================
 // 3. ENDEREÇOS DO SITE
 // =====================================================================
-// No site oficial: dominio 'https://www.workfair.com.br' e base '/'.
-export const dominio = modoDemo ? 'https://lmnexus.com.br' : 'https://www.workfair.com.br';
-export const base = modoDemo ? '/exemplo-workfair' : '/';
+// Publicado na raiz de workfair.com.br (mesmo durante o modoDemo).
+export const dominio = modoDemo ? 'https://workfair.com.br' : 'https://www.workfair.com.br';
+export const base = '/';
 
 // Usado só quando modoDemo = false.
 export const canonicalOficial = 'https://www.workfair.com.br/';
@@ -102,7 +102,7 @@ export const cidades = [
 export const empresa = {
   nome: 'Workfair Consultoria',
   razaoSocial: 'Workfair Consultoria Ltda. (razão social de exemplo)', // [EXEMPLO]
-  cnpj: '00.000.000/0000-00', // [EXEMPLO]
+  cnpj: '46.444.334/0001-55',
   endereco: {
     rua: 'Rua Exemplo, 000, Centro', // [EXEMPLO]
     cidade: 'Serra', // [EXEMPLO]
