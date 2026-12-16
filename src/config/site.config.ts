@@ -101,20 +101,21 @@ export const cidades = [
 // =====================================================================
 export const empresa = {
   nome: 'Workfair Consultoria',
-  razaoSocial: 'Workfair Consultoria Ltda. (razão social de exemplo)', // [EXEMPLO]
+  razaoSocial: 'Work Fair Consultoria Ltda.',
   cnpj: '46.444.334/0001-55',
   endereco: {
-    rua: 'Rua Exemplo, 000, Centro', // [EXEMPLO]
-    cidade: 'Serra', // [EXEMPLO]
+    rua: 'Av. Primeira Avenida, 26, Quadra 02B, Andar 01, Sala 01, Parque Residencial Laranjeiras',
+    cidade: 'Serra',
     uf: 'ES',
-    cep: '29000-000', // [EXEMPLO]
+    cep: '29165-155',
   },
   telefones: [
-    { nome: 'André', numero: '(27) 90000-0000' }, // [EXEMPLO]
-    { nome: 'Hugo', numero: '(27) 90000-0001' }, // [EXEMPLO]
+    { nome: 'André', numero: '(27) 99620-0266' },
+    { nome: 'Hugo', numero: '(27) 99810-1993' },
   ],
   email: 'contato@workfair.example', // [EXEMPLO]
-  instagram: '@instagram.de.exemplo', // [EXEMPLO] sem link de propósito
+  instagram: '@workfair_consultoria',
+  instagramUrl: 'https://www.instagram.com/workfair_consultoria/',
 };
 
 // =====================================================================

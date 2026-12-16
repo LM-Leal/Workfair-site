@@ -18,7 +18,6 @@ import { servicos } from '../data/servicos';
 
 const { rua, cidade, uf, cep } = empresa.endereco;
 
-// Telefone fica de fora até existir um número real.
 const negocio = {
   '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
@@ -29,6 +28,8 @@ const negocio = {
   description: seo.descricao,
   url: canonicalOficial,
   email: empresa.email,
+  telephone: '+55-27-99810-1993',
+  sameAs: [empresa.instagramUrl],
   address: {
     '@type': 'PostalAddress',
     streetAddress: rua,
