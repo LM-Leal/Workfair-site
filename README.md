@@ -56,11 +56,11 @@ Todos os botões viram links `wa.me` com a mensagem do serviço. O robô de aten
 | Prazo de "até 15 dias úteis" | `data/faq.ts` |
 | Atendimento fora da Grande Vitória | `data/faq.ts` |
 | Política de privacidade | `pages/politica-de-privacidade.astro` |
-| Logo (PNG de 180×70 tirado do site atual; pedir em vetor) | `assets/logo-workfair.png` |
+| Logo (PNG em alta resolução gerado a partir de `logo1.jpeg`; pedir em vetor SVG se disponível) | `assets/logo-workfair.png` |
 
 ## Para validar com a Workfair
 
-- Quais dos nove serviços eles oferecem, e quem assina PCMSO, ASO e LTCAT.
+- Quais dos dez serviços eles oferecem, e quem assina PCMSO, ASO e LTCAT.
 - Todas as respostas do FAQ, o texto da NR-1 e os textos dos cartões de serviço.
 - Promessas da página: visita técnica, equipe própria, acompanhamento, envio ao eSocial.
 - Comparativo com "consultoria só online".

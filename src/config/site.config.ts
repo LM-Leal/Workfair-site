@@ -39,7 +39,7 @@ export const canonicalOficial = 'https://www.workfair.com.br/';
 // =====================================================================
 // null = botões aparecem, mas não fazem nada.
 // Para ligar: coloque o número com 55 + DDD, só dígitos, entre aspas.
-export const whatsappNumber: string | null = null;
+export const whatsappNumber: string | null = '5527998101993';
 
 // O robô de atendimento lê "quero um orçamento de <SERVIÇO>".
 // Mantenha esse padrão ao editar as mensagens.
@@ -48,6 +48,7 @@ export const mensagens = {
   pgr: 'Olá! Vim pelo site e quero um orçamento de PGR.',
   pcmso: 'Olá! Vim pelo site e quero um orçamento de PCMSO.',
   ltcat: 'Olá! Vim pelo site e quero um orçamento de LTCAT.',
+  ltip: 'Olá! Vim pelo site e quero um orçamento de LTIP.',
   'riscos-psicossociais':
     'Olá! Vim pelo site e quero um orçamento de avaliação de riscos psicossociais (NR-1).',
   esocial: 'Olá! Vim pelo site e quero um orçamento de eSocial SST.',

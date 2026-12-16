@@ -49,6 +49,6 @@ export const faq: Pergunta[] = [
     // [EXEMPLO] A política de atendimento abaixo é fictícia. Confirmar com a Workfair.
     pergunta: 'Vocês atendem fora da Grande Vitória?',
     resposta:
-      'Nosso foco é a Grande Vitória: Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari e Fundão. Para outras cidades do Espírito Santo, consulte a disponibilidade e as condições da visita técnica.',
+      'Sim. Nossa base é a Grande Vitória (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari e Fundão), e também atendemos empresas de outras cidades do Espírito Santo e de outros estados. Fale com a gente para combinar como será o atendimento no seu caso.',
   },
 ];

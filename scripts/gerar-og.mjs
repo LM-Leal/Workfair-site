@@ -4,7 +4,12 @@ import sharp from 'sharp';
 import { seo } from '../src/config/site.config.ts';
 
 const logo = await readFile(new URL('../src/assets/logo-workfair.png', import.meta.url));
-const logoGrande = await sharp(logo).resize({ width: 330 }).png().toBuffer();
+const { data: logoGrande, info: logoInfo } = await sharp(logo)
+  .resize({ width: 330 })
+  .png()
+  .toBuffer({ resolveWithObject: true });
+
+const topLogo = Math.round(62 + (158 - logoInfo.height) / 2);
 
 const fonte = "font-family='Segoe UI, Arial, sans-serif'";
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
@@ -20,7 +25,7 @@ const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
 
 const destino = new URL(`../public/${seo.imagemOg}`, import.meta.url);
 const info = await sharp(Buffer.from(svg))
-  .composite([{ input: logoGrande, left: 100, top: 77 }])
+  .composite([{ input: logoGrande, left: 100, top: topLogo }])
   .jpeg({ quality: 86, mozjpeg: true })
   .toFile(destino.pathname.replace(/^\/([A-Za-z]:)/, '$1'));
 

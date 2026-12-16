@@ -38,11 +38,21 @@
 | Página publicada | **No ar** em `https://lmnexus.com.br/exemplo-workfair/`. Foi enviada por **ZIP no Gerenciador de Arquivos do hPanel** (pasta `public_html/exemplo-workfair`) |
 | Verificação da página no ar | OK: responde 200; `noindex`; fontes, CSS e imagens carregam; CSP correta; endereço sem a barra final abre; `.htaccess` dá 403; site principal continua no ar; preview (Open Graph) correto para `facebookexternalhit`, `WhatsApp` e `Twitterbot`; imagem do preview com 1200×630 e 45 KB |
 | **Dois alertas** na verificação | Causados pelo Cloudflare. Ver Seção 6, item 7 |
-| Cliente já viu a página? | **Não sei.** Perguntar ao Lorhan |
-| Git | A pasta **ainda não era repositório** na última conferência. O Lorhan ainda não tinha feito o commit. Perguntar se já fez e qual é o repositório |
+| Cliente já viu a página? | **Sim.** Hugo e André gostaram (retorno abaixo, "Retorno do cliente") |
+| Git | Repositório privado `LM-Leal/Workfair-site`, clonado no desktop e no notebook |
 | SSH da hospedagem | **Não configurado.** O script `npm run deploy` foi testado só num servidor simulado, nunca no real |
 | WhatsApp | Sem número, de propósito: os botões aparecem mas não fazem nada |
 | Dados da empresa, equipe, depoimentos | **Fictícios** (decisão do Lorhan, Seção 4) |
+
+**Retorno do cliente (recebido em 02/12/2026, por áudio):**
+- **Hugo:** gostou muito ("mais clean, mais profissional"); espera o OK do André.
+- **André:** gostou. Pediu: (1) incluir o **LTIP** (Laudo de Insalubridade e Periculosidade): **feito**,
+  slug `ltip`; (2) dizer que eles fazem **avaliações**: falta saber quais, **perguntar**; (3) eles
+  querem atender **o Brasil todo**, não só a Grande Vitória. Feito em parte: o foco local continua (H1,
+  SEO) e foi acrescentado "outros estados" na faixa de confiança, no comparativo e no FAQ. **Aguarda a
+  opinião deles.** Perguntar também se o atendimento em outros estados é presencial ou a distância.
+- O site atual deles é **Joomla** (conferido). O Lorhan achava que era Lovable: confirmar se existe
+  outro site.
 
 **Como conferir o estado real** (somente leitura, seguro de rodar):
 - `git status` (se a pasta já for repositório) e `git log --oneline`
@@ -278,7 +288,7 @@ Instagram sem link, "Rua Exemplo, 000", cargos "Consultor de SST (cargo de exemp
 - Política de privacidade (`pages/politica-de-privacidade.astro`, é só um texto modelo)
 - Logo em vetor (o PNG atual tem 180×70)
 
-**A validar com a Workfair:** quais dos nove serviços eles realmente oferecem e **quem assina PCMSO,
+**A validar com a Workfair:** quais dos dez serviços eles realmente oferecem e **quem assina PCMSO,
 ASO e LTCAT**; as respostas do FAQ e o texto da NR-1; as promessas da página (visita técnica, equipe
 própria, acompanhamento, envio ao eSocial); o comparativo; números de portaria e datas da NR-1
 (hoje a página não cita nenhum).

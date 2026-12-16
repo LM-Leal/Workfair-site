@@ -35,6 +35,14 @@ export const servicos: Servico[] = [
     icone: 'laudo',
   },
   {
+    slug: 'ltip',
+    nome: 'LTIP',
+    titulo: 'LTIP: Laudo de Insalubridade e Periculosidade',
+    quando:
+      'Para saber se uma função dá direito ao adicional de insalubridade (NR-15) ou de periculosidade (NR-16).',
+    icone: 'alerta',
+  },
+  {
     slug: 'riscos-psicossociais',
     nome: 'riscos psicossociais',
     titulo: 'Riscos psicossociais (NR-1)',
