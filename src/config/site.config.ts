@@ -61,11 +61,12 @@ export const mensagens = {
 export type ServicoSlug = keyof typeof mensagens;
 
 // =====================================================================
-// 5. MEDIÇÃO (GA4 e Google Ads): DESLIGADA
+// 5. MEDIÇÃO (GTM ativo; GA4 e Google Ads diretos desligados)
 // =====================================================================
-// Para ligar: ativo = true, IDs reais e liberar os domínios do Google na
-// política de segurança (public/.htaccess). Ver README.md.
+// O container do Google Tag Manager (gtmId) é injetado em src/layouts/Base.astro
+// no <head> e no <body>. Para ligar o gtag direto (sem GTM), configure ativo = true.
 export const medicao = {
+  gtmId: 'GTM-WG42FRDQ' as string | null,
   ativo: false,
   ga4Id: 'G-XXXXXXXXXX',
   adsId: 'AW-XXXXXXXXXX',

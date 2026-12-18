@@ -2,7 +2,7 @@
 import '../styles/global.css';
 import fonteTitulo from '@fontsource-variable/archivo/files/archivo-latin-wght-normal.woff2?url';
 import fonteTexto from '@fontsource-variable/source-sans-3/files/source-sans-3-latin-wght-normal.woff2?url';
-import { canonicalOficial, dominio, modoDemo, seo } from '../config/site.config';
+import { canonicalOficial, dominio, medicao, modoDemo, seo } from '../config/site.config';
 import { caminho } from '../scripts/caminho';
 
 interface Props {
@@ -23,6 +23,23 @@ const {
 const urlPagina = new URL(caminho(pagina), dominio).href;
 const urlImagem = new URL(caminho(seo.imagemOg), dominio).href;
 const canonical = new URL(pagina, canonicalOficial).href;
+
+const gtmId = medicao.gtmId?.trim() || null;
+const gtmHeadSnippet = gtmId
+  ? `<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer',${JSON.stringify(gtmId)});</script>
+<!-- End Google Tag Manager -->`
+  : '';
+const gtmBodySnippet = gtmId
+  ? `<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=${encodeURIComponent(gtmId)}"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->`
+  : '';
 ---
 
 <!doctype html>
@@ -30,6 +47,7 @@ const canonical = new URL(pagina, canonicalOficial).href;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {gtmHeadSnippet && <Fragment set:html={gtmHeadSnippet} />}
     <title>{titulo}</title>
     <meta name="description" content={descricao} />
 
@@ -80,6 +98,7 @@ const canonical = new URL(pagina, canonicalOficial).href;
     }
   </head>
   <body>
+    {gtmBodySnippet && <Fragment set:html={gtmBodySnippet} />}
     <slot />
     <script>
       import '../scripts/site';
