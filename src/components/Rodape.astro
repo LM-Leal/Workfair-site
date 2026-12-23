@@ -21,7 +21,11 @@ const ano = new Date().getFullYear();
       <h2 class="text-lg font-bold text-white">Contato</h2>
       <ul class="mt-3 space-y-1.5">
         {empresa.telefones.map((t) => <li>{t.nome}: {t.numero}</li>)}
-        <li class="break-words">{empresa.email}</li>
+        <li class="break-words">
+          <a href={`mailto:${empresa.email}`} class="underline hover:text-white">
+            {empresa.email}
+          </a>
+        </li>
         <li>
           Instagram:{' '}
           <a

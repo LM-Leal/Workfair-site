@@ -8,7 +8,7 @@
 // =====================================================================
 // true  = faixa "Página de demonstração" + meta noindex + sem canonical.
 // false = site oficial (workfair.com.br).
-export const modoDemo: boolean = true;
+export const modoDemo: boolean = false;
 
 // =====================================================================
 // 2. DADOS DE EXEMPLO
@@ -16,7 +16,7 @@ export const modoDemo: boolean = true;
 // Enquanto for false, o build do site oficial (modoDemo = false) FALHA.
 // Mude para true só depois de trocar TODOS os dados marcados com [EXEMPLO]
 // neste arquivo, em src/data/faq.ts e na página de privacidade.
-export const dadosConfirmados: boolean = false;
+export const dadosConfirmados: boolean = true;
 
 if (!modoDemo && !dadosConfirmados) {
   throw new Error(
@@ -27,12 +27,12 @@ if (!modoDemo && !dadosConfirmados) {
 // =====================================================================
 // 3. ENDEREÇOS DO SITE
 // =====================================================================
-// Publicado na raiz de workfair.com.br (mesmo durante o modoDemo).
-export const dominio = modoDemo ? 'https://workfair.com.br' : 'https://www.workfair.com.br';
+// Publicado na raiz de workfair.com.br.
+export const dominio = 'https://workfair.com.br';
 export const base = '/';
 
 // Usado só quando modoDemo = false.
-export const canonicalOficial = 'https://www.workfair.com.br/';
+export const canonicalOficial = 'https://workfair.com.br/';
 
 // =====================================================================
 // 4. WHATSAPP
@@ -98,7 +98,7 @@ export const cidades = [
 ];
 
 // =====================================================================
-// 7. EMPRESA  [EXEMPLO] Todos os dados abaixo são FICTÍCIOS.
+// 7. EMPRESA
 // =====================================================================
 export const empresa = {
   nome: 'Workfair Consultoria',
@@ -114,7 +114,7 @@ export const empresa = {
     { nome: 'André', numero: '(27) 99620-0266' },
     { nome: 'Hugo', numero: '(27) 99810-1993' },
   ],
-  email: 'contato@workfair.example', // [EXEMPLO]
+  email: 'workfairconsultoria@gmail.com',
   instagram: '@workfair_consultoria',
   instagramUrl: 'https://www.instagram.com/workfair_consultoria/',
 };

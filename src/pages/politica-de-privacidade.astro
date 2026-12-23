@@ -1,28 +1,102 @@
 ---
-// [EXEMPLO] Página modelo. Redigir a política real antes de publicar,
-// principalmente se GA4 / Google Ads forem ligados.
 import Base from '../layouts/Base.astro';
 import { empresa } from '../config/site.config';
 import { caminho } from '../scripts/caminho';
+
+const { rua, cidade, uf, cep } = empresa.endereco;
 ---
 
 <Base
   titulo="Política de privacidade | Workfair"
-  descricao="Política de privacidade da Workfair Consultoria."
+  descricao="Política de privacidade e proteção de dados (LGPD) da Workfair Consultoria."
   pagina="politica-de-privacidade/"
 >
   <main class="recipiente secao !max-w-3xl">
     <h1 class="titulo-secao">Política de privacidade</h1>
-    <p class="mt-6 rounded-md bg-[#fff6c2] px-4 py-3 font-semibold">
-      Texto modelo. A política definitiva será escrita antes da publicação do site oficial.
-    </p>
-    <p class="mt-5">
-      A política definitiva vai explicar quais dados são coletados, para que são usados, com quem são
-      compartilhados, por quanto tempo são guardados e como o titular exerce os direitos previstos na
-      Lei Geral de Proteção de Dados (LGPD).
-    </p>
-    <p class="mt-4">Contato para assuntos de privacidade: {empresa.email}</p>
-    <p class="mt-8">
+    <p class="mt-3 text-base text-grafite/80">Última atualização: dezembro de 2026</p>
+
+    <div class="mt-8 space-y-8 text-base leading-relaxed sm:text-lg">
+      <section>
+        <h2 class="text-xl font-bold text-noite">1. Quem somos</h2>
+        <p class="mt-2">
+          Esta Política de Privacidade descreve como a <strong>{empresa.razaoSocial}</strong>
+          ({empresa.nome}), inscrita no CNPJ nº <strong>{empresa.cnpj}</strong>, com sede em {rua},
+          {cidade}/{uf}, CEP {cep}, trata os dados pessoais coletados por meio deste site e dos
+          nossos canais de atendimento, em conformidade com a Lei Geral de Proteção de Dados
+          Pessoais (Lei nº 13.709/2018 — LGPD).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-noite">2. Quais dados coletamos</h2>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>
+            <strong>Dados de contato e orçamento:</strong> informações fornecidas voluntariamente
+            por você ao iniciar conversa pelo WhatsApp ou e-mail, como nome, telefone, e-mail, nome
+            da empresa, ramo de atividade e detalhes sobre a necessidade em Saúde e Segurança do
+            Trabalho (SST).
+          </li>
+          <li>
+            <strong>Dados de navegação e medição:</strong> dados técnicos de acesso (como páginas
+            visitadas, origem da visita, tipo de dispositivo e cookies de análise) gerenciados via
+            Google Tag Manager para melhorar o desempenho do site e avaliar a efetividade de
+            campanhas informativas.
+          </li>
+        </ul>
+        <p class="mt-3">
+          <strong>Sobre dados ocupacionais e de saúde (SST):</strong> este site não solicita nem
+          coleta exames médicos, prontuários ou dados pessoais de trabalhadores. Quando a sua
+          empresa contrata nossos serviços (como PGR, PCMSO, LTCAT, ASO ou gestão de eventos do
+          eSocial SST), o tratamento de dados pessoais e sensíveis ocorre exclusivamente no âmbito
+          da prestação de serviço contratada, sob sigilo técnico e para cumprimento de obrigações
+          legais trabalhistas e previdenciárias (art. 11 da LGPD).
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-noite">3. Para que usamos os dados</h2>
+        <ul class="mt-2 list-disc space-y-2 pl-5">
+          <li>Responder dúvidas, realizar diagnósticos iniciais e elaborar orçamentos de SST;</li>
+          <li>Agendar visitas técnicas e executar os serviços contratados;</li>
+          <li>Cumprir obrigações legais, regulatórias e fiscais aplicáveis;</li>
+          <li>Entender como o site é utilizado para melhorar conteúdos e canais de atendimento.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-noite">4. Compartilhamento e armazenamento</h2>
+        <p class="mt-2">
+          A {empresa.nome} não comercializa dados pessoais. As informações podem ser compartilhadas
+          apenas quando estritamente necessário com ferramentas de comunicação e medição de tráfego
+          (como WhatsApp e serviços do Google), parceiros técnicos envolvidos na execução do
+          serviço contratado (como clínicas de medicina ocupacional, quando aplicável) ou mediante
+          obrigação legal e envio a sistemas oficiais (como o eSocial).
+        </p>
+        <p class="mt-3">
+          Os dados são mantidos apenas pelo tempo necessário para atender às finalidades informadas
+          ou pelos prazos exigidos em lei e nas Normas Regulamentadoras aplicáveis à documentação de
+          SST.
+        </p>
+      </section>
+
+      <section>
+        <h2 class="text-xl font-bold text-noite">5. Seus direitos como titular (LGPD)</h2>
+        <p class="mt-2">
+          Nos termos da LGPD, você pode solicitar a confirmação da existência de tratamento, o
+          acesso, a correção de dados incompletos ou desatualizados, a eliminação de dados
+          desnecessários e a revogação de consentimento, quando aplicável.
+        </p>
+        <p class="mt-3">
+          Para exercer seus direitos ou tirar dúvidas sobre privacidade, entre em contato pelo
+          e-mail{' '}
+          <a href={`mailto:${empresa.email}`} class="font-semibold text-marca underline">
+            {empresa.email}
+          </a>.
+        </p>
+      </section>
+    </div>
+
+    <p class="mt-10">
       <a href={caminho()} class="inline-flex min-h-11 items-center font-bold text-marca underline">
         Voltar à página inicial
       </a>

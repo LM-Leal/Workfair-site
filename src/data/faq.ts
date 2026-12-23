@@ -40,13 +40,11 @@ export const faq: Pergunta[] = [
       'São três: S-2210, para a Comunicação de Acidente de Trabalho (CAT); S-2220, para o monitoramento da saúde do trabalhador; e S-2240, para as condições ambientais do trabalho e a exposição a agentes nocivos. Podemos conferir o que está pendente na sua empresa.',
   },
   {
-    // [EXEMPLO] O prazo abaixo é fictício. Confirmar com a Workfair.
     pergunta: 'Quanto tempo leva para receber os documentos?',
     resposta:
-      'Depende do número de funções, dos ambientes e das informações disponíveis. Como referência de exemplo, a documentação de uma empresa de pequeno porte pode ficar pronta em até 15 dias úteis após a visita técnica. O prazo do seu caso vai no orçamento.',
+      'Depende do número de funções, dos ambientes e das informações disponíveis. Em geral, a documentação de uma empresa de pequeno porte pode ficar pronta em até 15 dias úteis após a visita técnica. O prazo do seu caso vai no orçamento.',
   },
   {
-    // [EXEMPLO] A política de atendimento abaixo é fictícia. Confirmar com a Workfair.
     pergunta: 'Vocês atendem fora da Grande Vitória?',
     resposta:
       'Sim. Nossa base é a Grande Vitória (Vitória, Vila Velha, Serra, Cariacica, Viana, Guarapari e Fundão), e também atendemos empresas de outras cidades do Espírito Santo e de outros estados. Fale com a gente para combinar como será o atendimento no seu caso.',
