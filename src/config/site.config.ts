@@ -120,17 +120,19 @@ export const empresa = {
 };
 
 // =====================================================================
-// 8. EQUIPE  [EXEMPLO] Cargos e registros FICTÍCIOS.
+// 8. EQUIPE
 // =====================================================================
 export const equipe = [
   {
-    nome: 'André',
-    cargo: 'Consultor de SST (cargo de exemplo)', // [EXEMPLO]
-    registro: 'Registro profissional nº 000000/ES (exemplo)', // [EXEMPLO]
+    id: 'hugo',
+    nome: 'Hugo Ribeiro',
+    cargo: 'Engenheiro de Segurança do Trabalho',
+    registro: 'CREA-ES: 47448/D',
   },
   {
-    nome: 'Hugo',
-    cargo: 'Consultor de SST (cargo de exemplo)', // [EXEMPLO]
-    registro: 'Registro profissional nº 000001/ES (exemplo)', // [EXEMPLO]
+    id: 'andre',
+    nome: 'André Lacerda',
+    cargo: 'Consultor SST (Técnico de Segurança do Trabalho)',
+    registro: 'MTE: 0039661/ES',
   },
-];
+] as const;
